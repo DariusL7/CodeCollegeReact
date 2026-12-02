@@ -3,7 +3,6 @@ import { useNavigate, useParams } from 'react-router'
 import useFetch from "./useFetch";
 
 const EditBlog = () => {
-	//const [isPending, setIsPending] = useState(false);
 
 	const navigate = useNavigate();
 	const { id } = useParams()
@@ -44,7 +43,10 @@ const EditBlog = () => {
 
 	return (
 		<div className="edit">
-			<h2>Add a new blog</h2>
+			<h2>Edit blog</h2>
+			{ isPending && <div>Loading...</div> }
+			{ error && <div>{ error }</div> }
+			{ blog && (
 			<form onSubmit={handleSubmit}>
 				<label>Blog title:</label>
 				<input type="text" required value={ title } onChange={(e) => setTitle(e.target.value)}/>
@@ -55,10 +57,10 @@ const EditBlog = () => {
 					<option value="mario">mario</option>
 					<option value="yoshi">yoshi</option>
 				</select>
-				{ !isPending && <button>Update Blog</button> }
-				{ isPending && <button>Updating blog...</button>}
+				{ !edit && <button>Update Blog</button> }
+				{ edit && <button>Updating blog...</button>}
 			</form>
-			
+			)}
 		</div>
 	)
 }

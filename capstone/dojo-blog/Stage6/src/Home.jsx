@@ -1,6 +1,6 @@
 import BlogList from './BlogList';
 import useFetch from './useFetch';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 const Home = () => {
 	const { data: blogs, isPending, error} = useFetch('http://localhost:8000/blogs')
@@ -37,7 +37,7 @@ const Home = () => {
                                 </option>
                             		))}
                             </select>}
-			{ blogs && <BlogList blogs={filteredBlogs} title="All Blogs"/> }
+			{ blogs && <BlogList blogs={filteredBlogs} title={ selectedAuthor === 'all' ? "All Blogs" : `Blogs by ${selectedAuthor}`}/> }
 		</div>
 	);
 }

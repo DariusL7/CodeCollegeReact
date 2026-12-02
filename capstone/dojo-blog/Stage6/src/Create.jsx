@@ -21,7 +21,6 @@ const Create = () => {
 			headers: { "Content-Type": "application/json"},
 			body: JSON.stringify(blog)
 		}).then(() => {
-			console.log("Blog added");
 			setIsPending(false);
 			navigate('/')
 		})
