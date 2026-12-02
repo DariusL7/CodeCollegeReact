@@ -21,3 +21,4 @@ Next we get the unique authors from the blog list using blogs.map.
 I then added a conditional display so if that it only displays if blogs is set. This will then display a select box containing all the authors from the authors array plus an additional "All Authors" option.
 once a selection is made "setSelectedAuthor" is then set which then filters the "filteredBlogs" object which is then returned to the "BlogList" component.
 
+In order to connect to the json database within this project use a terminal within the project directory to run the following: npx json-server data/db.json --port 8000
